@@ -35,7 +35,7 @@ Then, you can start the application:
 
 ```shell
 cd application
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
+mvn spring-boot:run -Dspring-boot.run.profiles=dev  #Fuhrt die Application aus
 ```
 **Note:** The data source is configured via the [`application.yaml`](application/src/main/resources/application.yaml) file.
 
@@ -49,22 +49,30 @@ You can use `curl` in the command line to send HTTP requests to the REST API.
 
 All POS:
 ```shell
-curl http://localhost:8080/api/pos
+curl http://localhost:8080/api/pos   #gibt uns die bisherigen Eintrage
 ```
 POS by ID:
 ```shell
-curl http://localhost:8080/api/pos/1 # add valid POS id here
+curl http://localhost:8080/api/pos/1 # gibt einen Eintrag aus mit der gegebenen id
 ```
 
 #### Create POS
 
 ```shell
-curl --header "Content-Type: application/json" --request POST --data '{"name":"New Café","description":"Description","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"100","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos
+curl --header "Content-Type: application/json" --request POST --data '{"name":"New Café","description":"Description","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"100","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos   #Neuen Eintrag anlegen
 ```
 
 #### Update POS
 
 Update title and description:
 ```shell
-curl --header "Content-Type: application/json" --request PUT --data '{"id":4,"name":"New coffee","description":"Great croissants","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"95","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos/4 # set correct POS id here and in the body
+curl --header "Content-Type: application/json" --request PUT --data '{"id":5,"name":"Kohlmann","description":"Nah an der Mensa","type":"CAFE","campus":"NEUHEIMERFELD","street":"Im Neuheimerfeld","houseNumber":"270","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos/5 # Neuen Eintrag aktualisieren
 ```
+
+Benutzten Befehle:
+    mvn spring-boot:run -Dspring-boot.run.profiles=dev  #Fuhrt die Application aus
+    curl http://localhost:8080/api/pos   #gibt uns die bisherigen Eintrage
+    curl --header "Content-Type: application/json" --request POST --data '{"name":"New Café","description":"Description","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"100","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos   #Neuen Eintrag anlegen
+    curl http://localhost:8080/api/pos   #Nachschauen welche id der neue Eintrag hat
+    curl --header "Content-Type: application/json" --request PUT --data '{"id":5,"name":"Kohlmann","description":"Nah an der Mensa","type":"CAFE","campus":"NEUHEIMERFELD","street":"Im Neuheimerfeld","houseNumber":"270","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos/5 # Neuen Eintrag aktualisieren
+    curl http://localhost:8080/api/pos/5 #Nachprufen of Eintrag gespeichert wurde
